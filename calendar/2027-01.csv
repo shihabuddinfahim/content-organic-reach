@@ -1,0 +1,18 @@
+week,day,platform,format,pillar,segment,hook,cta,status
+1,Mon,IG,Carousel,P1,Agency,"অর্ডার confirm করতে ৪ মিনিট লাগলে...","ORDER লিখুন",draft
+1,Mon,FB,Reel,P1,Agency,"(IG carousel-এর video version)","ORDER লিখুন",draft
+1,Tue,IG,Reel,P2,E-com,"Product ভালো, তবু বিক্রি হচ্ছে না?","Comment: STORE",draft
+1,Thu,IG,Reel,P4,Freelancer,"প্রথম client পেতে ৫০টা proposal না...","CLIENT লিখুন",draft
+1,Fri,IG,Carousel,P2,E-com,"Checkout-এ customer কোথায় হারায়","ORDER লিখুন",draft
+1,Sat,IG,Reel,P3,Founder,"আমি নিজের কাজের [X]% automate করেছি। Build log দিন ১","Follow করুন",draft
+1,Sun,IG,Story,Review,All,"Poll: আপনার সবচেয়ে বেশি সময় কোন কাজে যায়?","Poll",draft
+2,Mon,IG,Reel,P1,SME,"AI খুব জটিল মনে হয়? ৫টা কাজ দেখাচ্ছি","LEAN লিখুন",draft
+2,Tue,FB,Post,P5,All,"AI নিয়ে সবাই কথা বলছে, অধিকাংশ business প্রস্তুত না","Comment",draft
+2,Thu,IG,Carousel,P4,Freelancer,"শুধু logo design বিক্রি করলে হারবেন","CLIENT লিখুন",draft
+2,Sat,IG,Reel,P1,Agency,"Client delivery bottleneck কীভাবে কমাবেন","AGENCY লিখুন",draft
+3,Mon,IG,Carousel,P1,E-com,"Meta lead ৫ মিনিটে reply না পেলে...","ORDER লিখুন",draft
+3,Wed,IG,Reel,P5,All,"[Client] proof (অনুমতি সাপেক্ষে)","Audit call",draft
+3,Fri,IG,Reel,P2,Global,"Global brand কেন BD seller থেকে শিখতে পারে","SCALE লিখুন",draft
+4,Mon,IG,Reel,P1,SME,"Manual কাজ এক workflow-এ","LEAN লিখুন",draft
+4,Wed,IG,Carousel,P4,Freelancer,"$500 থেকে $[X] package","CLIENT লিখুন",draft
+4,Sat,IG,Reel,P3,Founder,"SaaS বানানোর আগে ৫টি ভুল","Follow করুন",draft
