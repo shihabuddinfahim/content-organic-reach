@@ -1,0 +1,7 @@
+.venv/
+.hf/
+output/*.wav
+output/*.mp3
+refs/*.wav
+refs/*.mp3
+refs/*.pt
