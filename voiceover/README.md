@@ -39,6 +39,25 @@ cd voiceover
 Useful flags: `--steps 16` (fast) / `32` (quality) · `--speed 1.05` ·
 `--pause 0.28` (gap between sentences) · `--device cuda:0`
 
+## Your own voice (the main event)
+
+Record 3-10s of clean Bangla, then build a reusable profile once:
+
+```bash
+ffmpeg -i recording.m4a -ac 1 -ar 24000 refs/fahim.wav
+./.venv/bin/python scripts/make_voice.py --ref-audio refs/fahim.wav \
+  --ref-text "clip-এ আপনি হুবহু যা বলেছেন" --name fahim
+```
+
+From then on every render just names the profile:
+
+```bash
+./.venv/bin/python scripts/gen.py --file script.txt --voice fahim --steps 32 \
+  --out output/vo.wav
+```
+
+Full recording rules: [refs/RECORDING-GUIDE.md](refs/RECORDING-GUIDE.md)
+
 ## Batch
 
 ```bash

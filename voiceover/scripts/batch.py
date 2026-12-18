@@ -12,7 +12,7 @@ os.environ.setdefault("HF_HOME", str(ROOT / ".hf"))
 import numpy as np
 import soundfile as sf
 import torch
-from omnivoice import OmniVoice
+from omnivoice import OmniVoice, VoiceClonePrompt
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -26,6 +26,7 @@ def main() -> int:
     ap.add_argument("--ref-audio")
     ap.add_argument("--ref-text")
     ap.add_argument("--instruct")
+    ap.add_argument("--voice", help="saved profile name (refs/<name>.pt)")
     ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--steps", type=int, default=32)
     ap.add_argument("--pause", type=float, default=0.28)
@@ -48,7 +49,13 @@ def main() -> int:
     model = OmniVoice.from_pretrained(args.model, device_map=device, dtype=dtype)
 
     kwargs: dict = {"num_step": args.steps, "speed": args.speed}
-    if args.ref_audio:
+    if args.voice:
+        prof = ROOT / "refs" / f"{args.voice}.pt"
+        if not prof.exists():
+            print(f"No such voice profile: {prof}")
+            return 1
+        kwargs["voice_clone_prompt"] = VoiceClonePrompt.load(str(prof))
+    elif args.ref_audio:
         kwargs["ref_audio"] = args.ref_audio
         if args.ref_text:
             kwargs["ref_text"] = args.ref_text

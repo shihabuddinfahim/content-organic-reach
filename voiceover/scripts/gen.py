@@ -18,7 +18,7 @@ os.environ.setdefault("HF_HOME", str(Path(__file__).resolve().parent.parent / ".
 import numpy as np
 import soundfile as sf
 import torch
-from omnivoice import OmniVoice
+from omnivoice import OmniVoice, VoiceClonePrompt
 
 SR = 24000
 # Bangla danda, Devanagari danda, and latin sentence enders
@@ -65,6 +65,8 @@ def main() -> int:
     ap.add_argument("--ref-text", help="transcript of the reference clip "
                                       "(omit and Whisper transcribes it)")
     ap.add_argument("--instruct", help='voice design, e.g. "male, low pitch"')
+    ap.add_argument("--voice", help="saved profile name from make_voice.py "
+                                    "(looks for refs/<name>.pt)")
 
     ap.add_argument("--speed", type=float, default=1.0, help=">1 faster, <1 slower")
     ap.add_argument("--steps", type=int, default=32, help="diffusion steps; 16 = faster")
@@ -89,7 +91,14 @@ def main() -> int:
     print(f"model loaded in {time.time() - t0:.1f}s")
 
     kwargs: dict = {"num_step": args.steps, "speed": args.speed}
-    if args.ref_audio:
+    if args.voice:
+        prof = Path(__file__).resolve().parent.parent / "refs" / f"{args.voice}.pt"
+        if not prof.exists():
+            print(f"No such voice profile: {prof}", file=sys.stderr)
+            return 1
+        kwargs["voice_clone_prompt"] = VoiceClonePrompt.load(str(prof))
+        mode = f"clone:{args.voice}"
+    elif args.ref_audio:
         kwargs["ref_audio"] = args.ref_audio
         if args.ref_text:
             kwargs["ref_text"] = args.ref_text
